@@ -21,6 +21,9 @@ dev = [
 [project.scripts]
 ai-query = "src.ai_query.cli:main"
 
+[tool.setuptools.packages.find]
+include = ["src*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

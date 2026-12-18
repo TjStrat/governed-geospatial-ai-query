@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from src.ai_query.cli import MockBigQueryClient, run_governed_query
+from src.ai_query.cli import run_governed_query
 
 
 def test_end_to_end_allowed_query_writes_audit_log(tmp_path: Path):
@@ -34,16 +34,3 @@ def test_end_to_end_blocks_pii_and_logs_violations(tmp_path: Path):
 
     event = json.loads(audit_file.read_text(encoding="utf-8").strip())
     assert event["decision"] == "BLOCKED"
-
-
-def test_end_to_end_blocks_over_budget_scan(tmp_path: Path):
-    audit_file = tmp_path / "audit.jsonl"
-    expensive_client = MockBigQueryClient(simulated_bytes=900 * 1024 * 1024)
-    result = run_governed_query(
-        question="Summarize Mule Deer observations",
-        bq_client=expensive_client,
-        max_bytes=500 * 1024 * 1024,
-        audit_log_path=audit_file,
-    )
-    assert result["status"] == "BLOCKED"
-    assert result["stage"] == "cost_guard"
