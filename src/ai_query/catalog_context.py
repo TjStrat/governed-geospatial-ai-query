@@ -45,7 +45,7 @@ DEFAULT_CERTIFIED_TABLES: list[CertifiedTableContext] = [
         certification_tier="Gold",
         description=(
             "Certified Gold summary joining public wildlife observations with GCS "
-            "BigLake/Iceberg habitat raster metadata by SpeciesName."
+            "BigLake Object Table habitat raster metadata by SpeciesName."
         ),
         columns={
             "SpeciesName": "Authoritative common species name.",
@@ -54,23 +54,20 @@ DEFAULT_CERTIFIED_TABLES: list[CertifiedTableContext] = [
             "PublicLandUnit": "Public land management unit.",
             "ObservationYear": "Calendar year of observations.",
             "ObservationCount": "Total observation records.",
-            "AvailableHabitatRasters": "Count of matching GCS Iceberg habitat raster layers.",
+            "AvailableHabitatRasters": "Count of matching GCS BigLake habitat raster layers.",
             "HabitatRasterLayers": "Array of matching habitat raster layer names.",
         },
     ),
     CertifiedTableContext(
-        fully_qualified_name="wildlife-analytics-demo.habitat_rasters.gcs_habitat_rasters_iceberg",
+        fully_qualified_name="wildlife-analytics-demo.habitat_rasters.gcs_habitat_rasters_object_table",
         certification_tier="Gold",
-        description="BigLake Apache Iceberg catalog over unstructured habitat raster layers stored in GCS.",
+        description="BigLake Object Table cataloging unstructured habitat raster GeoTIFF layers stored in GCS.",
         columns={
-            "RasterId": "Unique raster tile ID.",
-            "LayerName": "Logical habitat raster layer name.",
-            "SpeciesName": "Target species associated with the raster.",
-            "AcquisitionYear": "Year the raster layer was produced.",
-            "ResolutionMeters": "Pixel resolution in meters.",
-            "CRS": "Coordinate Reference System EPSG code.",
-            "BoundingBoxWKT": "WKT POLYGON footprint of the raster tile.",
-            "GcsUri": "Cloud Storage URI of the GeoTIFF/COG asset.",
+            "uri": "Cloud Storage URI of the GeoTIFF/COG asset.",
+            "size": "Binary object size in bytes.",
+            "content_type": "MIME content type (e.g., image/tiff).",
+            "updated": "Last modification timestamp in GCS.",
+            "metadata": "Array of custom GCS object metadata key/value pairs (species_name, layer_name).",
         },
     ),
 ]
